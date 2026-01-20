@@ -19,7 +19,7 @@ from typing import (
     overload,
 )
 
-MaybeNone: TypeAlias = Any  # @duplicated
+MaybeNone: TypeAlias = Any
 
 
 class BaseNotFoundError(ValueError, Generic[AnyStr]):
