@@ -62,9 +62,7 @@ class MatchNotFoundError(BaseNotFoundError):
 
 
 class SearchNotFoundError(BaseNotFoundError):
-    template: str = (
-        "Using the pattern '{pattern}' yields no results when searching the input value '{input}'."
-    )
+    template: str = "Using the pattern '{pattern}' yields no results when searching the input value '{input}'."
 
 
 @dataclass
@@ -86,7 +84,9 @@ class Expression(Generic[AnyStr]):
         )
 
     @classmethod
-    def transpile(cls, object: re.Pattern[AnyStr] | Expression[AnyStr]) -> Expression[AnyStr]:
+    def transpile(
+        cls, object: re.Pattern[AnyStr] | Expression[AnyStr]
+    ) -> Expression[AnyStr]:
         result = Expression(object.pattern, object.flags)
         return result
 
@@ -481,7 +481,9 @@ class Structure(Generic[AnyStr]):
         full: bool = True,
     ) -> AnyStr:
         if not cls.check(string, full=full):
-            raise ValueError(f"`'{string}'` does not match the pattern `r'{cls.compiled.pattern}'`")
+            raise ValueError(
+                f"`'{string}'` does not match the pattern `r'{cls.compiled.pattern}'`"
+            )
         return string
 
 
