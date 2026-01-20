@@ -45,7 +45,7 @@ class BaseNotFoundError(ValueError, Generic[AnyStr]):
         else:
             raise TypeError(input)
         if isinstance(self.pattern, str):
-            self._pattern_str = input
+            self._pattern_str = self.pattern
         elif isinstance(self.pattern, bytes | bytearray):
             self._pattern_str = self.pattern.decode()
         else:
@@ -101,7 +101,7 @@ class Expression(Generic[AnyStr]):
         return hash(self.compiled)
 
     def __copy__(self) -> Expression[AnyStr]:
-        return Expression.transpile(copy(self))
+        return Expression.transpile(copy(self.compiled))
 
     def __deepcopy__(self, memo: Any, /) -> Expression[AnyStr]:
         return Expression.transpile(deepcopy(self.compiled, memo))

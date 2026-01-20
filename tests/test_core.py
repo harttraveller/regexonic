@@ -181,7 +181,7 @@ class TestExpressionTranspile:
         expr = Expression.transpile(compiled)
 
         assert expr.pattern == r"\d+"
-        assert expr.flags == re.IGNORECASE
+        assert expr.flags & re.IGNORECASE
 
     def test_transpile_from_expression(self) -> None:
         original = Expression(r"\d+", flags=re.IGNORECASE)
@@ -570,7 +570,7 @@ class TestStructure:
             compiled = re.compile(r"\d+", flags=re.IGNORECASE)
 
         instance = FlaggedStructure()
-        assert instance.flags == re.IGNORECASE
+        assert instance.flags & re.IGNORECASE
 
     def test_match_returns_match(self) -> None:
         match = PhoneStructure.match("555-123-4567 extra")
@@ -779,7 +779,7 @@ class TestEdgeCases:
         assert expr2.check("") is False
 
     def test_special_regex_characters(self) -> None:
-        expr = Expression(r"\.\*\+\?\[\]\(\)\{\}\|\^\\$")
+        expr = Expression(r"\.\*\+\?\[\]\(\)\{\}\|\^\\\$")
         assert expr.check(".*+?[](){}|^\\$") is True
 
     def test_unicode_patterns(self) -> None:
