@@ -515,8 +515,8 @@ class Matcher(Generic[AnyStr]):
     def get(
         self,
         string: AnyStr,
-        start: int,
-        end: int,
+        start: int = 0,
+        end: int = sys.maxsize,
         *,
         required: Literal[True],
     ) -> re.Match[AnyStr]: ...
@@ -524,8 +524,8 @@ class Matcher(Generic[AnyStr]):
     def get(
         self,
         string: AnyStr,
-        start: int,
-        end: int,
+        start: int = 0,
+        end: int = sys.maxsize,
         *,
         required: Literal[False],
     ) -> re.Match[AnyStr] | None: ...
@@ -533,8 +533,8 @@ class Matcher(Generic[AnyStr]):
     def get(
         self,
         string: AnyStr,
-        start: int,
-        end: int,
+        start: int = 0,
+        end: int = sys.maxsize,
     ) -> re.Match[AnyStr] | None: ...
     def get(
         self,
